@@ -44,6 +44,10 @@ Works for Chrome & FireFox (tested on LibreWolf).
 - (FOR FIREFOX/LIBREWOLF) After you added your temporary extension id, zip the file and load the extension on the **about:addons** -> "Install Add-on From File.."
 - Done
 
+## Show or hide custom categories
+
+On the Following page, use **Hide custom categories** in the top navigation bar to collapse all custom sections. Choose **Show custom categories** to bring them back. Your saved categories and Twitch’s own sections stay intact. Reloading the tab resets the view.
+
 ## Demo
 - Add category: ![image](https://github.com/ST4NSB/twitch-custom-categories-extension/assets/38291834/fe73b3d5-41b4-4a8f-9edb-6c6f09dbaa66)
 
