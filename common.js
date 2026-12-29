@@ -349,13 +349,43 @@ function renderAddChannelToCategoryButtonAndEventListeners() {
   });
 }
 
+function isFollowingPage(url) {
+  const path = new URL(url).pathname;
+  return path === mainPagePath || path === mainPagePath + "/";
+}
+
+function renderCategoryToggle() {
+  if (document.getElementById("toggleCustomCategories")) return;
+
+  const button = document.createElement("button");
+  button.id = "toggleCustomCategories";
+  button.type = "button";
+
+  const classes = document.documentElement.classList;
+  const hiddenClass = "twitchCustomCategoriesHidden";
+  function updateLabel() {
+    const hidden = classes.contains(hiddenClass);
+    button.textContent = hidden ? "Show custom categories" : "Hide custom categories";
+    button.setAttribute("aria-expanded", String(!hidden));
+  }
+
+  updateLabel();
+  button.addEventListener("click", () => {
+    classes.toggle(hiddenClass);
+    updateLabel();
+  });
+  document.getElementById("addCustomCategory").before(button);
+}
+
 async function showContentBasedOnPage(currentPageUrl) {
-  if (currentPageUrl.endsWith(mainPagePath)) {
+  if (isFollowingPage(currentPageUrl)) {
+    renderCategoryToggle();
     document.querySelector("#addCustomCategory").style.display = "block";
     document.querySelector("#deleteCustomCategory").style.display = "block";
     document.querySelector("#addChannelToCategory").style.display = "none";
     document.querySelector("#deleteChannelFromCategory").style.display = "none";
   } else {
+    document.getElementById("toggleCustomCategories")?.remove();
     document.querySelector("#addCustomCategory").style.display = "none";
     document.querySelector("#deleteCustomCategory").style.display = "none";
     document.querySelector("#addChannelToCategory").style.display = "block";
@@ -378,7 +408,7 @@ function createMutationObserver() {
     }
 
     if (
-      currentPageUrl.endsWith(mainPagePath) &&
+      isFollowingPage(currentPageUrl) &&
       customCategories.length === 0 &&
       !inProcessing
     ) {

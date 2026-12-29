@@ -30,3 +30,18 @@
   -webkit-box-pack: justify !important;
   visibility: visible !important;
 }
+
+.twitchCustomCategoriesHidden .customCategoriesLocalize {
+  display: none !important;
+}
+
+#toggleCustomCategories {
+  color: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+#toggleCustomCategories:hover {
+  text-decoration: underline;
+}
